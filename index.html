@@ -1,0 +1,50 @@
+<html lang="ptbr">
+    <head>
+        <link rel="stylesheet" href="index.css">
+        <script src="script.js"></script>
+       
+        <!-- Importação do Bootstrap -->
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.min.js" integrity="sha384-cVKIPhGWiC2Al4u+LWgxfKTRIcfu0JTxR+EQDz/bgldoEyl4H0zUF0QKbrJ0EcQF" crossorigin="anonymous"></script>
+
+        <!-- Importação do Leaflet -->
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    </head>
+    <body>
+        <div class="container">
+            <div class="row">
+                <h1 class="col">Bike Rio</h1>
+            </div>
+            <hr>
+
+            <form id="search-form">
+                <div class="row">
+                    <input type="text" placeholder="Digite o endereço de busca aqui (por exemplo: Praça Quinze de Novembro)" id="address-input" class="col input-box mr-2"></input>
+                    <div class="col-auto mr-2">QTD de bicicletários</div>
+                    <select class="col-auto" id="quantity-select">
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                    </select>
+                </div>
+    
+                <div class="row mt-2">
+                    <button id="search-button" type="submit" class="col-1 btn btn-primary" disabled>Buscar</button>
+                </div>
+            </form>
+
+            <div class="row mt-4 d-flex justify-content-center">
+                <div id="results" class="col-auto mr-10"></div>
+                <div id="map" class="col-auto mx-auto"></div>
+            </div>
+
+            <!-- Carregando o mapa -->
+            <script src="leaflet.js"></script>
+        </div>
+        
+    </body>
+</html>

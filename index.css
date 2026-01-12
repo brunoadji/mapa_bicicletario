@@ -1,0 +1,24 @@
+.input-box {
+    width: 70%;
+    border-radius: 5px;
+}
+
+.input-box:focus {
+    outline: none;
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+.input-box::placeholder {
+    color: #999;
+    font-style: italic;
+}
+
+.number-box {
+    width: 2%;
+}
+
+#map {
+    height: 420px;
+    width: 60%;
+}
