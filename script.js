@@ -18,15 +18,18 @@ document.addEventListener("DOMContentLoaded", function() {
 
 
 // Busca os bicicletários mais próximos do endereço fornecido e adiciona ao resultado
-function findBikeRacks(event) {
+async function findBikeRacks(event) {
     event.preventDefault();
+    const button = document.getElementById("search-button");
+    button.disabled = true;
+    button.innerText = "Buscando...";
     const address = document.getElementById('address-input').value;
     const quantity = parseInt(document.getElementById('quantity-select').value);
     const results = document.getElementById('results');
     results.innerHTML = `<h1>Bicicletários mais próximos:</h1>`;
 
-    const bikeRacks = getBikeRacks();
-    const addressCoordinates = findAddress(address);
+    const bikeRacks = await getBikeRacks();
+    const addressCoordinates = await findAddress(address);
     
     const addressFrom = L.latLng(addressCoordinates[0], addressCoordinates[1]);
     map.setView(addressFrom);
@@ -49,31 +52,34 @@ function findBikeRacks(event) {
         addBikeMarker(bikeRacks[i].latitude, bikeRacks[i].longitude);
     }
     markersLayers.addTo(map);
+
+    button.disabled = false;
+    button.innerText = "Buscar";
 }
 
 // Retorna as coordenadas (latitude, longitude) do endereço fornecido
-function findAddress(address) {
-    const request = new XMLHttpRequest();
+async function findAddress(address) {
     const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(address)}+RJ`;
-    request.open('GET', url, false);
-    request.send(null);
+    const request = await fetch(url);
     console.log(request);
     if(request.status !== 200) {
         console.error('Erro ao obter os dados do endereço:', request.statusText);
         return null;
     }
-    const response = JSON.parse(request.response);
-    return [parseFloat(response[0].lat), parseFloat(response[0].lon)];
+    const data = await request.json();
+    console.log(data);
+    return [parseFloat(data[0].lat), parseFloat(data[0].lon)];
 }
 
 // Retorna a lista de bicicletários obtida da API
-function getBikeRacks() {
-    const request = new XMLHttpRequest();
-    request.open('GET', 'https://api.citybik.es/v2/networks/bikerio', false);
-    request.send(null);
+async function getBikeRacks() {
+    const request = await fetch('https://api.citybik.es/v2/networks/bikerio');
+    console.log(request);
     if(request.status !== 200) {
         console.error('Erro ao obter os dados dos bicicletários:', request.statusText);
         return [];
     }
-    return JSON.parse(request.responseText).network.stations;
+    const data = await request.json();
+    console.log(data.network.stations);
+    return data.network.stations;
 }
